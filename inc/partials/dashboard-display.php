@@ -11,8 +11,8 @@
 			</div>
 			<?php } ?>
 			<?php
-			// Use nonce for verification.
-				wp_nonce_field( basename( __FILE__ ), 'hide_archive_label_nounce' );
+				// Use nonce for verification.
+				wp_nonce_field( HAL_BASENAME, 'hide_archive_label_nonce' );
 			?>
 			<div id="hide_archive_label_main" class="hide-archive-label-main">
 				<form method="post" action="options.php">
@@ -44,7 +44,9 @@
 									<td>
 										<div class="module-header <?php echo $settings[ $key ] ? 'active' : 'inactive'; ?>">
 											<div class="switch">
-												<input type="checkbox" id="hide_archive_label_options[<?php echo $key; ?>]" name="hide_archive_label_options[<?php echo $key; ?>]" class="shm-input-switch" rel="<?php echo $key; ?>" <?php checked( true, $settings[ $key ] ); ?> >
+												<input type="checkbox" id="hide_archive_label_options[<?php echo $key; ?>]" 
+												value="1"
+												name="hide_archive_label_options[<?php echo $key; ?>]" class="shm-input-switch" rel="<?php echo $key; ?>" <?php checked( 1, $settings[ $key ] ); ?> >
 												<label for="hide_archive_label_options[<?php echo $key; ?>]"></label>
 											</div>
 										</div>

@@ -160,15 +160,14 @@ class Main {
 	 */
 	public function add_plugin_settings_menu() {
 		$icon = HAL_URL . 'images/icon.svg';
-		// Add Main Menu
-		add_menu_page(
+		// Add menu under tools
+		add_submenu_page(
+			'tools.php',
 			esc_html__( 'Hide Archive Label', 'hide-archive-label' ),
 			esc_html__( 'Hide Archive Label', 'hide-archive-label' ),
 			'manage_options',
 			'hide-archive-label',
 			array( $this, 'settings_page' ),
-			$icon,
-			'99.01564'
 		);
 	}
 
@@ -216,37 +215,40 @@ class Main {
 		}
 		// Verify the nonce before proceeding.
 		if ( ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE )
-		|| ( ! isset( $_POST['hide_archive_label_nounce'] )
-		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hide_archive_label_nounce'] ) ), basename( __FILE__ ) ) )
-		|| ( ! check_admin_referer( basename( __FILE__ ), 'hide_archive_label_nounce' ) ) ) {
+		|| ( ! isset( $_POST['hide_archive_label_nonce'] )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['hide_archive_label_nonce'] ) ), HAL_BASENAME ) )
+		|| ( ! check_admin_referer( HAL_BASENAME, 'hide_archive_label_nonce' ) ) ) {
+
+			return esc_html__( 'Invalid Nonce', 'hide-archive-label' );
+
+		} else {
 			if ( null !== $input ) {
 				$input['remove']               = sanitize_key( $input['remove'] );
-				$input['is_category']          = ( isset( $input['is_category'] ) && 'on' === $input['is_category'] ) ? true : false;
-				$input['is_tag']               = ( isset( $input['is_tag'] ) && 'on' === $input['is_tag'] ) ? true : false;
-				$input['is_author']            = ( isset( $input['is_author'] ) && 'on' === $input['is_author'] ) ? true : false;
-				$input['is_tax']               = ( isset( $input['is_tax'] ) && 'on' === $input['is_tax'] ) ? true : false;
-				$input['is_post_type_archive'] = ( isset( $input['is_post_type_archive'] ) && 'on' === $input['is_post_type_archive'] ) ? true : false;
-				$input['is_year']              = ( isset( $input['is_year'] ) && 'on' === $input['is_year'] ) ? true : false;
-				$input['is_month']             = ( isset( $input['is_month'] ) && 'on' === $input['is_month'] ) ? true : false;
-				$input['is_day']               = ( isset( $input['is_day'] ) && 'on' === $input['is_day'] ) ? true : false;
-
-				return $input;
+				$input['is_category']          = ( isset( $input['is_category'] ) && '1' === $input['is_category'] ) ? '1' : '0';
+				$input['is_tag']               = ( isset( $input['is_tag'] ) && '1' === $input['is_tag'] ) ? '1' : '0';
+				$input['is_author']            = ( isset( $input['is_author'] ) && '1' === $input['is_author'] ) ? '1' : '0';
+				$input['is_tax']               = ( isset( $input['is_tax'] ) && '1' === $input['is_tax'] ) ? '1' : '0';
+				$input['is_post_type_archive'] = ( isset( $input['is_post_type_archive'] ) && '1' === $input['is_post_type_archive'] ) ? '1' : '0';
+				$input['is_year']              = ( isset( $input['is_year'] ) && '1' === $input['is_year'] ) ? '1' : '0';
+				$input['is_month']             = ( isset( $input['is_month'] ) && '1' === $input['is_month'] ) ? '1' : '0';
+				$input['is_day']               = ( isset( $input['is_day'] ) && '1' === $input['is_day'] ) ? '1' : '0';
 			}
-			return 'Invalid Nonce';
+		
+			return $input;
 		}
 	}
 
 	public function hide_archive_label_default_options( $option = null ) {
 		$default_options = array(
 			'remove'               => 'remove_accessibly',
-			'is_category'          => false,
-			'is_tag'               => false,
-			'is_author'            => false,
-			'is_tax'               => false,
-			'is_post_type_archive' => false,
-			'is_year'              => false,
-			'is_month'             => false,
-			'is_day'               => false,
+			'is_category'          => '0',
+			'is_tag'               => '0',
+			'is_author'            => '0',
+			'is_tax'               => '0',
+			'is_post_type_archive' => '0',
+			'is_year'              => '0',
+			'is_month'             => '0',
+			'is_day'               => '0',
 		);
 
 		if ( null === $option ) {
