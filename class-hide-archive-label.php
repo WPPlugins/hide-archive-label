@@ -6,7 +6,7 @@
  * Plugin URI: https://catchplugins.com/hide-archive-label
  * Author: Catch Plugins
  * Author URI: https://catchplugins.com
- * Version: 1.1
+ * Version: 1.1.1
  * License: GPL2
  * Text Domain: hide-archive-label
  * Domain Path: domain/path

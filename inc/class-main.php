@@ -167,7 +167,7 @@ class Main {
 			esc_html__( 'Hide Archive Label', 'hide-archive-label' ),
 			'manage_options',
 			'hide-archive-label',
-			array( $this, 'settings_page' ),
+			array( $this, 'settings_page' )
 		);
 	}
 
@@ -210,7 +210,7 @@ class Main {
 
 	public function sanitize_callback( $input ) {
 		if ( isset( $input['reset'] ) && $input['reset'] ) {
-			//If reset, restore defaults
+			// If reset, restore defaults
 			return $this->hide_archive_label_default_options();
 		}
 		// Verify the nonce before proceeding.
@@ -233,7 +233,7 @@ class Main {
 				$input['is_month']             = ( isset( $input['is_month'] ) && '1' === $input['is_month'] ) ? '1' : '0';
 				$input['is_day']               = ( isset( $input['is_day'] ) && '1' === $input['is_day'] ) ? '1' : '0';
 			}
-		
+
 			return $input;
 		}
 	}

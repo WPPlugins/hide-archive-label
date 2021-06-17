@@ -52,6 +52,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.1.1 (Released: June 16, 2021) =
+* Bug Fixed: Removed unnecessary comma issue in previous version of php
+
 = 1.1 (Released: March 07, 2021) =
 * Bug Fixed: Option not saving on first save
 * Compatibility check up to version 5.7
