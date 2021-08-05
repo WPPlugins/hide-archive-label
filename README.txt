@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/hide-archive-label/
 Tags: archive, hide-archive-labels, archive-page-labels, archive-labels, hide-labels, archive-titles
 Requires at least: 4.9
-Tested up to: 5.7
+Tested up to: 5.8
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -51,6 +51,9 @@ Not so easy way (via FTP) :
 * Go to **Hide Archive Label** from Dashboard menu
 
 == Changelog ==
+
+= 1.2 (Released: August 05, 2021) =
+* Compatibility check up to version 5.8
 
 = 1.1.1 (Released: June 16, 2021) =
 * Bug Fixed: Removed unnecessary comma issue in previous version of php
