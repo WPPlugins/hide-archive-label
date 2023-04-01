@@ -192,7 +192,7 @@ class Main {
 	 * @param arrray $file File name.
 	 */
 	function action_links( $links, $file ) {
-		if ( HAL_PLUGIN_NAME . '/class-' . HAL_PLUGIN_NAME . '.php' === $file ) {
+		if ( 'hide-archive-label/class-hide-archive-label.php' === $file ) {
 			$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=hide-archive-label' ) ) . '">' . esc_html__( 'Settings', 'hide-archive-label' ) . '</a>';
 
 			array_unshift( $links, $settings_link );
