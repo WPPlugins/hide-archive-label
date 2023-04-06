@@ -163,8 +163,8 @@ class Main {
 		// Add menu under tools
 		add_submenu_page(
 			'tools.php',
-			esc_html__( 'Hide Archive Label', 'hide-archive-label' ),
-			esc_html__( 'Hide Archive Label', 'hide-archive-label' ),
+			esc_html_x( 'Hide Archive Label', 'UI String', 'hide-archive-label' ),
+			esc_html_x( 'Hide Archive Label', 'UI String', 'hide-archive-label' ),
 			'manage_options',
 			'hide-archive-label',
 			array( $this, 'settings_page' )

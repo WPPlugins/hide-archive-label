@@ -52,6 +52,9 @@ Not so easy way (via FTP) :
 
 == Changelog ==
 
+= 1.5.1 (Released: April 05, 2023) =
+* Bug Fixed: I18N Issues (Reported by Alex Lion)
+
 = 1.5 (Released: March 31, 2023) =
 * Bug Fixed: E_ERROR fixed in inc/class-main.php
 * Compatibility check up to version 6.2
