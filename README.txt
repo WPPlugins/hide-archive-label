@@ -3,7 +3,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/hide-archive-label/
 Tags: archive, hide-archive-labels, archive-page-labels, archive-labels, hide-labels, archive-titles
 Requires at least: 5.7
-Tested up to: 6.2
+Tested up to: 6.4
 Stable tag: trunk
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -51,6 +51,9 @@ Not so easy way (via FTP) :
 * Go to **Hide Archive Label** from Dashboard menu
 
 == Changelog ==
+
+= 1.5.2 (Released: November 15, 2023) =
+* Compatibility check up to version 6.4
 
 = 1.5.1 (Released: April 05, 2023) =
 * Bug Fixed: I18N Issues (Reported by Alex Lion)
