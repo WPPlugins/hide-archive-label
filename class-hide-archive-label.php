@@ -1,12 +1,11 @@
 <?php
-
 /**
  * Plugin Name: Hide Archive Label
  * Description: Hide Archive Label is a free WordPress plugin to quickly hide or remove archive page title prefixes on your site such as “Category:”, “Tags:”, “Author:”, and more. A clean archive page titles in just a few seconds!
  * Plugin URI: https://catchplugins.com/hide-archive-label
  * Author: Catch Plugins
  * Author URI: https://catchplugins.com
- * Version: 1.5.4
+ * Version: 2.0
  * License: GPL2
  * Text Domain: hide-archive-label
  * Domain Path: domain/path
