@@ -1,5 +1,7 @@
 <?php
-defined( 'ABSPATH' ) or die( "You can't access this file directly." );
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
 /**
  * Provide a admin area view for the plugin

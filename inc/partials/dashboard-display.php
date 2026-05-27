@@ -1,11 +1,15 @@
-<?php defined('ABSPATH') or die("You can't access this file directly."); ?>
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+?>
 <div id="hide-archive-label">
 	<div class="content-wrapper">
 		<div class="header">
 			<h2><?php esc_html_e('Settings', 'hide-archive-label'); ?></h2>
 		</div> <!-- .Header -->
 		<div class="content">
-			<?php if (isset($_GET['settings-updated'])) { ?>
+			<?php if (isset($_GET['settings-updated'])) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- standard WordPress settings-updated flag; value is never used. ?>
 				<div id="message" class="notice updated fade">
 					<p><strong><?php esc_html_e('Plugin Options Saved.', 'hide-archive-label'); ?></strong></p>
 				</div>
@@ -18,7 +22,7 @@
 				<form method="post" action="options.php">
 					<?php settings_fields('hide-archive-label-group'); ?>
 					<?php
-					$settings = $this->hide_archive_label_get_options();
+					$settings = $this->hide_archive_label_get_options(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template-scope variable inside a required partial.
 					?>
 					<div class="option-container">
 						<table class="form-table" bgcolor="white">
@@ -36,8 +40,8 @@
 									</td>
 								</tr>
 								<?php
-								$labels = $this->archive_label_options();
-								foreach ($labels as $key => $label) :
+								$labels = $this->archive_label_options(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template-scope variable inside a required partial.
+								foreach ($labels as $key => $label) : // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- template-scope variables inside a required partial.
 								?>
 									<tr>
 										<th scope="row"><?php echo esc_html($label); ?></th>

@@ -1,6 +1,6 @@
 <?php
 
-namespace HAL;
+namespace HAL; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- HAL is the established namespace abbreviation for this plugin.
 
 if (! defined('ABSPATH')) {
 	exit; // Exit if accessed directly
@@ -40,10 +40,11 @@ class Main
 
 	public function enqueue_scripts()
 	{
-		if (isset($_GET['page']) && 'hide-archive-label' === $_GET['page']) {
+		$hal_page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only page check for admin script loading.
+		if ('hide-archive-label' === $hal_page) {
 			wp_enqueue_style('hide-archive-label', HAL_URL . 'css/admin-dashboard.css', array(), HAL_VERSION, 'all');
-			wp_register_script('match-height', HAL_URL . 'js/jquery-matchHeight.min.js', array('jquery'), HAL_VERSION, false);
-			wp_enqueue_script('hide-archive-label', HAL_URL . 'js/hide-archive-label-admin.js', array('match-height', 'jquery-ui-tooltip'), HAL_VERSION, false);
+			wp_register_script('match-height', HAL_URL . 'js/jquery-matchHeight.min.js', array('jquery'), HAL_VERSION, true);
+			wp_enqueue_script('hide-archive-label', HAL_URL . 'js/hide-archive-label-admin.js', array('match-height', 'jquery-ui-tooltip'), HAL_VERSION, true);
 		}
 		wp_enqueue_style('hide-archive-label-admin-menu-icon', HAL_URL . 'css/menu-icon.css', array(), HAL_VERSION, 'all');
 	}
@@ -120,6 +121,7 @@ class Main
 				single_term_title('', false)
 			);
 		}
+		return $title;
 	}
 
 	public static function get_title_is_post_type_archive($title)
@@ -178,7 +180,6 @@ class Main
 	 */
 	public function add_plugin_settings_menu()
 	{
-		$icon = HAL_URL . 'images/icon.svg';
 		// Add menu under tools
 		add_submenu_page(
 			'tools.php',
@@ -214,7 +215,7 @@ class Main
 	function action_links($links, $file)
 	{
 		if ('hide-archive-label/class-hide-archive-label.php' === $file) {
-			$settings_link = '<a href="' . esc_url(admin_url('admin.php?page=hide-archive-label')) . '">' . esc_html__('Settings', 'hide-archive-label') . '</a>';
+			$settings_link = '<a href="' . esc_url(admin_url('tools.php?page=hide-archive-label')) . '">' . esc_html__('Settings', 'hide-archive-label') . '</a>';
 
 			array_unshift($links, $settings_link);
 		}
