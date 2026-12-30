@@ -4,8 +4,8 @@ Donate link: https://catchplugins.com/plugins/hide-archive-label/
 Tags: archive, hide-archive-label, archive-page-label, archive-label, archive-title
 Requires at least: 5.9
 Requires PHP: 7.4
-Tested up to: 7.0
-Stable tag: 2.1
+Tested up to: 7.2
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -52,6 +52,9 @@ Not so easy way (via FTP) :
 * Go to **Hide Archive Label** from Dashboard menu
 
 == Changelog ==
+
+= 2.1.1 (Released: December 30, 2026) =
+* Compatibility check up to WordPress 7.2.
 
 = 2.1 (Released: May 27, 2026) =
 * Bug Fixed: Critical — uninstall.php was deleting the wrong plugin's option (header_enhancement_pro_options); corrected to hide_archive_label_options

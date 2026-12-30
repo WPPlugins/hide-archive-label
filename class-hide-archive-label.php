@@ -5,7 +5,9 @@
  * Plugin URI: https://catchplugins.com/hide-archive-label
  * Author: Catch Plugins
  * Author URI: https://catchplugins.com
- * Version: 2.1
+ * Version: 2.1.1
+ * Requires at least: 5.9
+ * Requires PHP: 7.4
  * License: GPL2
  * Text Domain: hide-archive-label
  * Domain Path: /languages
